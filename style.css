@@ -1,0 +1,169 @@
+:root {
+    --primary: #00f2ff;
+    --secondary: #7000ff;
+    --bg-dark: #05070a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #e0e6ed;
+    --text-dim: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-dark);
+    /* Dynamic mesh background */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(112, 0, 255, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(0, 242, 255, 0.1) 0px, transparent 50%);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Container */
+.box, .projects-container, .project-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+}
+
+.box {
+    padding: 50px;
+    text-align: center;
+    width: 95%;
+    max-width: 500px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.box:hover {
+    border-color: rgba(0, 242, 255, 0.3);
+    transform: translateY(-10px);
+}
+
+/* Profile Image Glow */
+.box img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    margin-bottom: 25px;
+    transition: 0.5s ease;
+}
+
+/* Typography */
+h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+p {
+    color: var(--text-dim);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* Buttons */
+.project-btn {
+    background: linear-gradient(45deg, var(--secondary), var(--primary));
+    color: white;
+    padding: 14px 32px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 20px -10px var(--secondary);
+}
+
+.project-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px -10px var(--primary);
+}
+
+/* Social Icons */
+.btn {
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--glass-border);
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 5px;
+}
+
+.btn:hover {
+    background: var(--glass-border);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Projects Grid Layout */
+.projects-container {
+    padding: 60px 20px;
+    width: 90%;
+    max-width: 1200px;
+    display: block; /* Override flex for grid layout */
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.project-card {
+    padding: 30px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--secondary);
+}
+
+/* Life Calculator Input Styles */
+input[type="date"] {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 20px;
+    color-scheme: dark;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.box, .project-card {
+    animation: fadeIn 0.8s ease-out forwards;
+}
